@@ -1,6 +1,6 @@
 <?php
 
-namespace Deus_LlmTokenFeeCalculator\V1\Admin\Service;
+namespace DeusLlmTokenFeeCalculator\V1\Admin\Service;
 
 class Deus_LlmTokenFeeCalculator_Service
 {
@@ -17,12 +17,36 @@ class Deus_LlmTokenFeeCalculator_Service
     public function __construct($pricingTablePath = null)
     {
         if ($pricingTablePath === null) {
-            $this->pricingTablePath = $_SERVER['DOCUMENT_ROOT'] . '/data/ai_token_pricing_table.csv';
+            $this->pricingTablePath = $this->getDefaultPricingTablePath();
         } else {
             $this->pricingTablePath = $pricingTablePath;
         }
         
         $this->loadPricingDataFromCsvFile();
+    }
+
+    private function getDefaultPricingTablePath()
+    {
+        // Try multiple potential locations for the default pricing table
+        $possiblePaths = [
+            // Standalone installation
+            $_SERVER['DOCUMENT_ROOT'] . '/data/ai_token_pricing_table.csv',
+            // From service directory
+            __DIR__ . '/../../../../../data/ai_token_pricing_table.csv',
+            // Composer package installation
+            __DIR__ . '/../../../../../../data/ai_token_pricing_table.csv',
+            // Relative to current working directory
+            getcwd() . '/data/ai_token_pricing_table.csv',
+        ];
+
+        foreach ($possiblePaths as $path) {
+            if (file_exists($path)) {
+                return $path;
+            }
+        }
+
+        // Fallback to the original path if none found
+        return $_SERVER['DOCUMENT_ROOT'] . '/data/ai_token_pricing_table.csv';
     }
 
     public function setModelName($modelName)

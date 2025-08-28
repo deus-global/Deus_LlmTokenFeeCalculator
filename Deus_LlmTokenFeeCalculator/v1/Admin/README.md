@@ -17,8 +17,13 @@ A comprehensive PHP service for calculating Large Language Model (LLM) token usa
 Place the service files in your project directory and include the service class:
 
 ```php
+// With Composer autoloading
+require_once 'vendor/autoload.php';
+use DeusLlmTokenFeeCalculator\V1\Admin\Service\Deus_LlmTokenFeeCalculator_Service;
+
+// Or manual include
 require_once('path/to/Deus_LlmTokenFeeCalculator_Service.php');
-use Deus_LlmTokenFeeCalculator\V1\Admin\Service\Deus_LlmTokenFeeCalculator_Service;
+use DeusLlmTokenFeeCalculator\V1\Admin\Service\Deus_LlmTokenFeeCalculator_Service;
 ```
 
 ## Quick Start

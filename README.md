@@ -13,10 +13,32 @@ A comprehensive PHP tool for calculating Large Language Model (LLM) token usage 
 - **CLI Interface**: Interactive and command-line modes
 - **Chainable API**: Fluent interface with method chaining
 
+## Installation
+
+### Via Composer (Recommended)
+
+```bash
+composer require deus-ai/token-fee-guru
+```
+
+### Manual Installation
+
+Clone or download this repository to your project directory.
+
 ## Quick Start
 
 ### CLI Usage
 
+#### With Composer Installation
+```bash
+# After composer install, CLI is available in vendor/bin
+./vendor/bin/deus_llm_token_calculator.php --list-available-models
+
+# Or use Composer scripts
+composer run cli -- --model=gpt-5-mini --input-token-count=1000 --output-token-count=500
+```
+
+#### Manual Installation
 ```bash
 # Basic calculation
 php cli/deus_llm_token_calculator.php --model=gpt-5-mini --input-token-count=2000 --output-token-count=1000
@@ -39,9 +61,10 @@ php cli/deus_llm_token_calculator.php --list-available-models
 
 ### PHP API Usage
 
+#### With Composer Autoloading
 ```php
-require_once('Deus_LlmTokenFeeCalculator/v1/Admin/Service/Deus_LlmTokenFeeCalculator_Service.php');
-use Deus_LlmTokenFeeCalculator\V1\Admin\Service\Deus_LlmTokenFeeCalculator_Service;
+require_once 'vendor/autoload.php';
+use DeusLlmTokenFeeCalculator\V1\Admin\Service\Deus_LlmTokenFeeCalculator_Service;
 
 $calculator = new Deus_LlmTokenFeeCalculator_Service();
 
@@ -55,6 +78,30 @@ $result = $calculator
     ->calculateTokenFeeCost();
 
 echo "Total Cost: $" . $result['cost_breakdown']['total_cost_for_all_users'];
+```
+
+#### Manual Installation
+```php
+require_once('Deus_LlmTokenFeeCalculator/v1/Admin/Service/Deus_LlmTokenFeeCalculator_Service.php');
+use DeusLlmTokenFeeCalculator\V1\Admin\Service\Deus_LlmTokenFeeCalculator_Service;
+
+$calculator = new Deus_LlmTokenFeeCalculator_Service();
+// ... same usage as above
+```
+
+### Composer Scripts
+
+After installing via Composer, you can use these convenient scripts:
+
+```bash
+# Run tests
+composer test
+
+# Show usage examples
+composer examples
+
+# Launch CLI (with arguments)
+composer cli -- --list-available-models
 ```
 
 ## Directory Structure

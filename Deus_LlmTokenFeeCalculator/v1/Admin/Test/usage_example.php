@@ -5,7 +5,7 @@ $_SERVER['DOCUMENT_ROOT'] = $currentWorkingDirectory;
 
 require_once($_SERVER['DOCUMENT_ROOT'] . '/Deus_LlmTokenFeeCalculator/v1/Admin/Service/Deus_LlmTokenFeeCalculator_Service.php');
 
-use Deus_LlmTokenFeeCalculator\V1\Admin\Service\Deus_LlmTokenFeeCalculator_Service;
+use DeusLlmTokenFeeCalculator\V1\Admin\Service\Deus_LlmTokenFeeCalculator_Service;
 
 echo "=== LLM Token Fee Calculator Usage Examples ===\n\n";
 

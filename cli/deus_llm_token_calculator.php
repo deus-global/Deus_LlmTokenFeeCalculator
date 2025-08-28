@@ -1,11 +1,21 @@
+#!/usr/bin/env php
 <?php
 
-$currentWorkingDirectory = getcwd();
-$_SERVER['DOCUMENT_ROOT'] = $currentWorkingDirectory;
+// Support both standalone and Composer installations
+if (file_exists(__DIR__ . '/../vendor/autoload.php')) {
+    // Composer installation
+    require_once __DIR__ . '/../vendor/autoload.php';
+} elseif (file_exists(__DIR__ . '/../../../../vendor/autoload.php')) {
+    // Installed as Composer dependency
+    require_once __DIR__ . '/../../../../vendor/autoload.php';
+} else {
+    // Standalone installation
+    $currentWorkingDirectory = getcwd();
+    $_SERVER['DOCUMENT_ROOT'] = $currentWorkingDirectory;
+    require_once($_SERVER['DOCUMENT_ROOT'] . '/Deus_LlmTokenFeeCalculator/v1/Admin/Service/Deus_LlmTokenFeeCalculator_Service.php');
+}
 
-require_once($_SERVER['DOCUMENT_ROOT'] . '/Deus_LlmTokenFeeCalculator/v1/Admin/Service/Deus_LlmTokenFeeCalculator_Service.php');
-
-use Deus_LlmTokenFeeCalculator\V1\Admin\Service\Deus_LlmTokenFeeCalculator_Service;
+use DeusLlmTokenFeeCalculator\V1\Admin\Service\Deus_LlmTokenFeeCalculator_Service;
 
 class Deus_LlmTokenCalculatorCli
 {
