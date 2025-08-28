@@ -1,0 +1,88 @@
+{
+  "name": "deus-ai/token-fee-guru",
+  "description": "A comprehensive PHP tool for calculating Large Language Model (LLM) token usage costs with support for cached tokens, multiple users, conversation rounds, and model comparison.",
+  "type": "library",
+  "keywords": [
+    "llm",
+    "token",
+    "cost",
+    "calculator",
+    "ai",
+    "openai",
+    "gpt",
+    "pricing",
+    "cache",
+    "enterprise"
+  ],
+  "homepage": "https://github.com/deus-ai/token-fee-guru",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "Deus AI Development Team",
+      "email": "dev@deus-ai.com",
+      "role": "Developer"
+    }
+  ],
+  "require": {
+    "php": ">=7.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^8.0|^9.0|^10.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "DeusLlmTokenFeeCalculator\\V1\\Admin\\Service\\": "Deus_LlmTokenFeeCalculator/v1/Admin/Service/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "DeusLlmTokenFeeCalculator\\Tests\\": "tests/"
+    }
+  },
+  "bin": [
+    "cli/deus_llm_token_calculator.php"
+  ],
+  "scripts": {
+    "test": "php Deus_LlmTokenFeeCalculator/v1/Admin/Test/Deus_LlmTokenFeeCalculator_Comprehensive_Test_Executor.php",
+    "examples": "php Deus_LlmTokenFeeCalculator/v1/Admin/Test/usage_example.php",
+    "cli": "php cli/deus_llm_token_calculator.php"
+  },
+  "config": {
+    "bin-dir": "bin",
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "preferred-install": "dist"
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "archive": {
+    "exclude": [
+      "tests/",
+      "phpunit.xml",
+      ".gitignore",
+      ".github/",
+      "docs/",
+      "examples/output/"
+    ]
+  },
+  "suggest": {
+    "ext-json": "For JSON output format support",
+    "ext-mbstring": "For multi-byte string handling in different languages"
+  },
+  "support": {
+    "issues": "https://github.com/deus-ai/token-fee-guru/issues",
+    "source": "https://github.com/deus-ai/token-fee-guru",
+    "docs": "https://github.com/deus-ai/token-fee-guru/blob/main/README.md"
+  },
+  "funding": [
+    {
+      "type": "github",
+      "url": "https://github.com/sponsors/deus-ai"
+    }
+  ],
+  "extra": {
+    "branch-alias": {
+      "dev-main": "1.0-dev"
+    }
+  }
+}
